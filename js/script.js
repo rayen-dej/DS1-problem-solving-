@@ -1,5 +1,22 @@
 const menuBtn = document.getElementById("menuBtn");
 const navMenu = document.getElementById("navMenu");
+const themeToggle = document.getElementById("themeToggle");
+
+const applyTheme = (isDark) => {
+  document.body.classList.toggle("dark", isDark);
+  themeToggle.textContent = isDark ? "Light" : "Dark";
+};
+
+const storedTheme = localStorage.getItem("theme");
+if (storedTheme === "dark") {
+  applyTheme(true);
+}
+
+themeToggle.addEventListener("click", () => {
+  const isDark = !document.body.classList.contains("dark");
+  applyTheme(isDark);
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+});
 
 menuBtn.addEventListener("click", () => {
   navMenu.classList.toggle("open");

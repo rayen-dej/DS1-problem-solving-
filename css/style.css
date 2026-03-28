@@ -6,6 +6,24 @@
   --primary: #0f7b6c;
   --primary-dark: #0a5f54;
   --line: #dde3f0;
+  --header-bg: rgba(255, 255, 255, 0.95);
+  --tile-bg: linear-gradient(140deg, #ffffff, #eef8ff);
+  --alt-bg: rgba(255, 255, 255, 0.65);
+  --shadow: 0 8px 20px rgba(15, 35, 70, 0.06);
+}
+
+body.dark {
+  --bg: #0e1320;
+  --surface: #161d2e;
+  --text: #e9eefc;
+  --muted: #b6c1dc;
+  --primary: #28b5a2;
+  --primary-dark: #1c8f80;
+  --line: #2a3552;
+  --header-bg: rgba(13, 19, 34, 0.9);
+  --tile-bg: linear-gradient(140deg, #1a2438, #222f4b);
+  --alt-bg: rgba(19, 27, 45, 0.78);
+  --shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
 * {
@@ -31,10 +49,30 @@ body {
 .site-header {
   position: sticky;
   top: 0;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--header-bg);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(8px);
   z-index: 10;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.theme-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.45rem 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  border-color: var(--primary);
 }
 
 .nav-wrap {
@@ -128,7 +166,7 @@ h1 {
 }
 
 .alt {
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--alt-bg);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -174,7 +212,7 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 1rem;
-  box-shadow: 0 8px 20px rgba(15, 35, 70, 0.06);
+  box-shadow: var(--shadow);
 }
 
 .card .meta {
@@ -194,11 +232,11 @@ h1 {
   min-height: 130px;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: linear-gradient(140deg, #ffffff, #eef8ff);
+  background: var(--tile-bg);
   display: grid;
   place-items: center;
   font-weight: 700;
-  color: #30426d;
+  color: var(--text);
 }
 
 .contact-wrap {
@@ -220,7 +258,9 @@ h1 {
 .contact-form input,
 .contact-form textarea {
   padding: 0.58rem;
-  border: 1px solid #cfd7ea;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
   border-radius: 8px;
 }
 
@@ -261,7 +301,8 @@ h1 {
 }
 
 @media (max-width: 760px) {
-  .menu-btn {
+  .menu-btn,
+  .theme-btn {
     display: inline-block;
   }
 
