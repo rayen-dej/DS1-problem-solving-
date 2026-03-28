@@ -1,3 +1,4 @@
+// DS1 contribution: minor improvements
 const menuBtn = document.getElementById("menuBtn");
 const navMenu = document.getElementById("navMenu");
 const themeToggle = document.getElementById("themeToggle");
@@ -92,3 +93,4 @@ contactForm.addEventListener("submit", (event) => {
   formMessage.textContent = "Message sent successfully (demo mode).";
   contactForm.reset();
 });
+console.log("DS1 project running");
