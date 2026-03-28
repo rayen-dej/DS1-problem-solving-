@@ -1,7 +1,7 @@
 const menuBtn = document.getElementById("menuBtn");
 const navMenu = document.getElementById("navMenu");
 const themeToggle = document.getElementById("themeToggle");
-
+// second contribution
 const applyTheme = (isDark) => {
   document.body.classList.toggle("dark", isDark);
   themeToggle.textContent = isDark ? "Light" : "Dark";
