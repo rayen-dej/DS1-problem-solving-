@@ -23,6 +23,7 @@ menuBtn.addEventListener("click", () => {
 });
 
 // Close menu after clicking a link on small screens.
+// improvement by SmurfPutin
 navMenu.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     navMenu.classList.remove("open");
