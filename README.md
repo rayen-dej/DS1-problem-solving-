@@ -5,7 +5,7 @@ This project is a static mini-website (HTML, CSS, JavaScript) for a Student Club
 It is built for DS1 (Problem Solving DevOps) with focus on Git/GitHub collaboration.
 
 ## Team Members
-- Team Leader: [Your Name]
+- Team Leader: Rayen
 - Member 2: mouaf
 - Member 3: tass
 - Member 4: tsss
@@ -17,8 +17,10 @@ It is built for DS1 (Problem Solving DevOps) with focus on Git/GitHub collaborat
 
 ## Features
 - Responsive navigation bar
+- Dark theme toggle in navbar with saved user preference
 - Hero section
 - Event cards with JavaScript filter
+- Seat capacity display per event (reserved seats and remaining seats)
 - Gallery section
 - Contact form with basic client-side validation
 
@@ -43,9 +45,9 @@ It is built for DS1 (Problem Solving DevOps) with focus on Git/GitHub collaborat
 
 ## Conflict Management (to fill after your team performs it)
 - Conflict cause:
-  - [Describe which file and line both branches changed]
+  - Two branches changed the same part of README.md before merge.
 - Resolution method:
-  - [Describe manual merge steps and final commit]
+  - We reviewed conflict markers, kept the final intended content, then committed and pushed the resolved file.
 
 ## Contribution Tracking
 - Each student creates at least 2 branches
