@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # DS1 Student Club Event Website
 
 ## Project Description
