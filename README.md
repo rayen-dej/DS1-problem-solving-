@@ -52,6 +52,3 @@ It is built for DS1 (Problem Solving DevOps) with focus on Git/GitHub collaborat
 - Each student makes at least 5 significant commits
 - Each student opens 2 PRs and comments on 2 PRs from teammates
 - Team creates at least 8 issues and tracks them on Project Board
-=======
-# DS1-problem-solving-
->>>>>>> 9c1e497002467d87b90b57dfa361397bb8ba1f58
