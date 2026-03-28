@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Pulse Club</title>
+  <meta name="description" content="Student Club and Events mini website for DS1." />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">Campus Pulse</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">Menu</button>
+      <nav class="nav" id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <p class="eyebrow">Student Club</p>
+        <h1>Learn, Build, and Connect on Campus</h1>
+        <p>
+          Campus Pulse organizes coding, design, and career events for students.
+          Join our activities and grow with the community.
+        </p>
+        <a class="cta" href="#events">See Upcoming Events</a>
+      </div>
+    </section>
+
+    <section class="section" id="events">
+      <div class="container">
+        <div class="section-head">
+          <h2>Upcoming Events</h2>
+          <div class="chips" role="tablist" aria-label="Event filter">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="workshop">Workshops</button>
+            <button class="chip" data-filter="talk">Talks</button>
+            <button class="chip" data-filter="network">Networking</button>
+          </div>
+        </div>
+
+        <div class="cards" id="eventCards">
+          <article class="card" data-type="workshop">
+            <h3>Git & GitHub Bootcamp</h3>
+            <p class="meta">March 31, 16:00 · Lab 3</p>
+            <p>Hands-on branch, PR, and conflict resolution practice.</p>
+          </article>
+          <article class="card" data-type="talk">
+            <h3>DevOps Starter Talk</h3>
+            <p class="meta">April 2, 14:30 · Hall B</p>
+            <p>Introduction to CI/CD, containers, and teamwork workflow.</p>
+          </article>
+          <article class="card" data-type="network">
+            <h3>Tech Career Meetup</h3>
+            <p class="meta">April 5, 17:00 · Library Patio</p>
+            <p>Meet seniors, alumni, and discuss internship opportunities.</p>
+          </article>
+          <article class="card" data-type="workshop">
+            <h3>Frontend Mini Sprint</h3>
+            <p class="meta">April 7, 15:00 · Lab 1</p>
+            <p>Build a static site in teams using HTML, CSS, and JavaScript.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="gallery">
+      <div class="container">
+        <h2>Event Gallery</h2>
+        <div class="gallery-grid">
+          <div class="tile">Hack Night</div>
+          <div class="tile">Workshop</div>
+          <div class="tile">Panel Talk</div>
+          <div class="tile">Team Session</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-wrap">
+        <div>
+          <h2>Contact the Club</h2>
+          <p>Email: campuspulse@university.edu</p>
+          <p>Office: Building C, Room 14</p>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+
+          <button type="submit">Send</button>
+          <p id="formMessage" class="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>Campus Pulse Club · 2026</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
