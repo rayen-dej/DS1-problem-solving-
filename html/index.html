@@ -95,13 +95,15 @@
         </div>
         <form class="contact-form" id="contactForm" novalidate>
           <label for="name">Name</label>
-          <input id="name" name="name" type="text" required />
+          <input id="name" name="name" type="text" placeholder="Enter your full name" required />
 
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" required />
+          <input id="email" name="email" type="email" placeholder="name@example.com" required />
 
           <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" required></textarea>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us which event you want to attend" required></textarea>
+
+          <p class="helper-text">All fields are required to send your request.</p>
 
           <button type="submit">Send</button>
           <p id="formMessage" class="form-message" aria-live="polite"></p>
