@@ -5,11 +5,11 @@ This project is a static mini-website (HTML, CSS, JavaScript) for a Student Club
 It is built for DS1 (Problem Solving DevOps) with focus on Git/GitHub collaboration.
 
 ## Team Members
-- Team Leader: [Your Name]
-- Member 2: mouaf
-- Member 3: tass
-- Member 4: tsss
-
+- Team Leader: [Derbali Rayen]
+- Member 2: Abidi Mouafek 
+- Member 3: Hedhly Tasnime
+- Member 4: Mousa Tasnime 
+  Member 5: Harrath Khalil
 ## Project Structure
 - html/
 - css/
