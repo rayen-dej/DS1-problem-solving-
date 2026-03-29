@@ -5,19 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Campus Pulse Club</title>
   <meta name="description" content="Student Club and Events mini website for DS1." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
+  <div class="bg-orb bg-orb--one" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--two" aria-hidden="true"></div>
+
   <header class="site-header" id="top">
     <div class="container nav-wrap">
       <a class="brand" href="#top">Campus Pulse</a>
       <div class="nav-controls">
         <button class="theme-btn" id="themeToggle" aria-label="Toggle dark theme" title="Toggle theme">Dark</button>
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">Menu</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">Menu</button>
       </div>
       <nav class="nav" id="navMenu">
         <a href="#home">Home</a>
         <a href="#events">Events</a>
+        <a href="#contribute">Contribute</a>
         <a href="#gallery">Gallery</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -33,7 +40,25 @@
           Campus Pulse organizes coding, design, and career events for students.
           Join our activities and grow with the community.
         </p>
-        <a class="cta" href="#events">See Upcoming Events</a>
+        <div class="hero-actions">
+          <a class="cta" href="#events">See Upcoming Events</a>
+          <a class="ghost" href="#contribute">How to Contribute</a>
+        </div>
+
+        <div class="stats reveal">
+          <article>
+            <strong>17+</strong>
+            <span>Active Members</span>
+          </article>
+          <article>
+            <strong>11</strong>
+            <span>Events This Semester</span>
+          </article>
+          <article>
+            <strong>92%</strong>
+            <span>PR Review Completion</span>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -50,25 +75,52 @@
         </div>
 
         <div class="cards" id="eventCards">
-          <article class="card" data-type="workshop" data-capacity="40" data-reserved="26">
+          <article class="card reveal" data-type="workshop" data-capacity="40" data-reserved="26" data-date="2026-03-31T16:00:00">
             <h3>Git & GitHub Bootcamp</h3>
             <p class="meta">March 31, 16:00 · Lab 3</p>
+            <p class="countdown" aria-live="polite"></p>
             <p>Hands-on branch, PR, and conflict resolution practice.</p>
           </article>
-          <article class="card" data-type="talk" data-capacity="60" data-reserved="60">
+          <article class="card reveal" data-type="talk" data-capacity="60" data-reserved="60" data-date="2026-04-02T14:30:00">
             <h3>DevOps Starter Talk</h3>
             <p class="meta">April 2, 14:30 · Hall B</p>
+            <p class="countdown" aria-live="polite"></p>
             <p>Introduction to CI/CD, containers, and teamwork workflow.</p>
           </article>
-          <article class="card" data-type="network" data-capacity="35" data-reserved="18">
+          <article class="card reveal" data-type="network" data-capacity="35" data-reserved="18" data-date="2026-04-05T17:00:00">
             <h3>Tech Career Meetup</h3>
             <p class="meta">April 5, 17:00 · Library Patio</p>
+            <p class="countdown" aria-live="polite"></p>
             <p>Meet seniors, alumni, and discuss internship opportunities.</p>
           </article>
-          <article class="card" data-type="workshop" data-capacity="28" data-reserved="24">
+          <article class="card reveal" data-type="workshop" data-capacity="28" data-reserved="24" data-date="2026-04-07T15:00:00">
             <h3>Frontend Mini Sprint</h3>
             <p class="meta">April 7, 15:00 · Lab 1</p>
+            <p class="countdown" aria-live="polite"></p>
             <p>Build a static site in teams using HTML, CSS, and JavaScript.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contribute">
+      <div class="container">
+        <div class="section-head">
+          <h2>How to Contribute</h2>
+          <p>Use the DS1 workflow: open issues, work on feature branches, and submit reviewed pull requests.</p>
+        </div>
+        <div class="project-cards">
+          <article class="project-card reveal">
+            <h3>1. Pick an Issue</h3>
+            <p>Choose tasks from the project board and assign yourself before coding.</p>
+          </article>
+          <article class="project-card reveal">
+            <h3>2. Branch & Build</h3>
+            <p>Create a feature branch, commit cleanly, and keep your branch in sync with develop.</p>
+          </article>
+          <article class="project-card reveal">
+            <h3>3. PR & Review</h3>
+            <p>Open a pull request, request review, and improve from teammate feedback.</p>
           </article>
         </div>
       </div>
@@ -78,10 +130,10 @@
       <div class="container">
         <h2>Event Gallery</h2>
         <div class="gallery-grid">
-          <div class="tile">Hack Night</div>
-          <div class="tile">Workshop</div>
-          <div class="tile">Panel Talk</div>
-          <div class="tile">Team Session</div>
+          <figure class="tile reveal"><figcaption>Hack Night</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Workshop</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Panel Talk</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Team Session</figcaption></figure>
         </div>
       </div>
     </section>
@@ -114,10 +166,12 @@
 
   <footer class="site-footer">
     <div class="container footer-wrap">
-      <p>Campus Pulse Club · 2026</p>
+      <p>Campus Pulse Club · <span id="currentYear">2026</span></p>
       <a href="#top">Back to top</a>
     </div>
   </footer>
+
+  <button class="float-top" id="floatTop" aria-label="Back to top">Top</button>
 
   <script src="../js/script.js"></script>
 </body>

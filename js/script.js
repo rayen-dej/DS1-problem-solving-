@@ -1,7 +1,7 @@
 const menuBtn = document.getElementById("menuBtn");
 const navMenu = document.getElementById("navMenu");
 const themeToggle = document.getElementById("themeToggle");
-
+// second contribution
 const applyTheme = (isDark) => {
   document.body.classList.toggle("dark", isDark);
   themeToggle.textContent = isDark ? "Light" : "Dark";
@@ -66,6 +66,11 @@ renderSeatStatus();
 
 chips.forEach((chip) => {
   chip.addEventListener("click", () => {
+         } else if (storedTheme === "light") {
+           applyTheme(false);
+         } else {
+           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+           applyTheme(prefersDark);
     chips.forEach((c) => c.classList.remove("active"));
     chip.classList.add("active");
 
@@ -90,4 +95,25 @@ contactForm.addEventListener("submit", (event) => {
 
   formMessage.textContent = "Message sent successfully (demo mode).";
   contactForm.reset();
+});
+// highlight active nav link on scroll
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".nav a");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  sections.forEach((section) => {
+    const sectionTop = section.offsetTop - 100;
+    if (scrollY >= sectionTop) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach((link) => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === "#" + current) {
+      link.classList.add("active");
+    }
+  });
 });
