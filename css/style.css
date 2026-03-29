@@ -44,17 +44,41 @@ body {
   font-family: "Manrope", "Segoe UI", sans-serif;
   color: var(--text);
   background: radial-gradient(circle at 15% 0, #ffe5ca 0%, var(--bg) 38%, #f2efe8 100%);
-  line-height: 1.55;
+  line-height: 1.6; /* Improved for clarity */
   overflow-x: hidden;
 }
 
-h1,
-h2,
-h3,
-.brand {
-  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+h1 {
+  font-size: clamp(2.02rem, 5.4vw, 3.5rem);
+  line-height: 1.1; /* Improved for clarity */
+  margin: 0.8rem 0;
 }
 
+.hero p {
+  color: var(--muted); /* Adjusted for better contrast */
+  max-width: 66ch;
+  line-height: 1.6; /* Improved for clarity */
+}
+
+.section-head p {
+  max-width: 64ch;
+  color: var(--muted); /* Adjusted for better contrast */
+  line-height: 1.6; /* Improved for clarity */
+}
+
+/* ...existing code... */
+
+@media (max-width: 760px) {
+  /* ...existing code... */
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 3.5rem); /* Increased for mobile clarity */
+  }
+
+  h2,
+  h3 {
+    font-size: 1.8rem; /* Increased for mobile clarity */
+  }
 .bg-orb {
   position: fixed;
   width: 40vw;
@@ -630,4 +654,5 @@ h1 {
   .contact-wrap {
     grid-template-columns: 1fr;
   }
+}
 }
