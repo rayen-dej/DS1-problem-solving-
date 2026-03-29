@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Campus Pulse Club</title>
-  <meta name="description" content="Student Club and Events mini website for DS1." />
+  <title>Campus Pulse | DS1 Student Club Events</title>
+  <meta name="description" content="Campus Pulse DS1 website for student club events, GitHub workflow collaboration, and event management." />
+  <meta name="keywords" content="DS1, student club, events, GitHub, DevOps, web development, collaboration" />
   <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
@@ -14,11 +15,12 @@
       <a class="brand" href="#top">Campus Pulse</a>
       <div class="nav-controls">
         <button class="theme-btn" id="themeToggle" aria-label="Toggle dark theme" title="Toggle theme">Dark</button>
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">Menu</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">Menu</button>
       </div>
       <nav class="nav" id="navMenu">
         <a href="#home">Home</a>
         <a href="#events">Events</a>
+        <a href="#contribute">Contribute</a>
         <a href="#gallery">Gallery</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -31,10 +33,10 @@
         <p class="eyebrow">Student Club Events</p>
         <h1>Learn, Build, and Connect on Campus</h1>
         <p>
-          Campus Pulse organizes coding, design, and career events for students.
-          Join our activities and grow with the community.
+          Campus Pulse organizes coding, design, and career events for students while demonstrating a strong DS1 Git and GitHub collaboration workflow.
+          Join the community and contribute with branches, PRs, issues, and teamwork.
         </p>
-        <a class="cta" href="#events">See Upcoming Events</a>
+        <a class="cta" href="#events">Explore Events</a>
       </div>
     </section>
 
@@ -42,6 +44,22 @@
       <div class="container">
         <div class="section-head">
           <h2>Upcoming Events</h2>
+
+          <div class="control-group">
+            <label for="searchInput">Search:</label>
+            <input id="searchInput" type="search" placeholder="Search by event name or location" aria-label="Search events" />
+          </div>
+
+          <div class="sort-group">
+            <label for="sortSelect">Sort by: </label>
+            <select id="sortSelect" aria-label="Sort events">
+              <option value="none">Default</option>
+              <option value="capacity">Capacity</option>
+              <option value="remaining">Seats Remaining</option>
+              <option value="type">Event Type</option>
+            </select>
+          </div>
+
           <div class="chips" role="tablist" aria-label="Event filter">
             <button class="chip active" data-filter="all">All</button>
             <button class="chip" data-filter="workshop">Workshops</button>
@@ -51,38 +69,75 @@
         </div>
 
         <div class="cards" id="eventCards">
-          <article class="card" data-type="workshop" data-capacity="40" data-reserved="26">
-            <h3>Git & GitHub Bootcamp</h3>
+          <article class="card" data-type="workshop">
+            <div class="event-header">
+              <h3>Git & GitHub Bootcamp</h3>
+              <span class="event-badge">Seats: 10 / 20</span>
+            </div>
             <p class="meta">March 31, 16:00 · Lab 3</p>
+            <p class="countdown" aria-live="polite"></p>
             <p>Hands-on branch, PR, and conflict resolution practice.</p>
           </article>
-          <article class="card" data-type="talk" data-capacity="60" data-reserved="60">
-            <h3>DevOps Starter Talk</h3>
+          <article class="card" data-type="talk">
+            <div class="event-header">
+              <h3>DevOps Starter Talk</h3>
+              <span class="event-badge event-badge--reserved">Reserved</span>
+            </div>
             <p class="meta">April 2, 14:30 · Hall B</p>
+            <p class="countdown" aria-live="polite"></p>
             <p>Introduction to CI/CD, containers, and teamwork workflow.</p>
           </article>
-          <article class="card" data-type="network" data-capacity="35" data-reserved="18">
-            <h3>Tech Career Meetup</h3>
+          <article class="card" data-type="network">
+            <div class="event-header">
+              <h3>Tech Career Meetup</h3>
+              <span class="event-badge">Seats: 18 / 25</span>
+            </div>
             <p class="meta">April 5, 17:00 · Library Patio</p>
+            <p class="countdown" aria-live="polite"></p>
             <p>Meet seniors, alumni, and discuss internship opportunities.</p>
           </article>
-          <article class="card" data-type="workshop" data-capacity="28" data-reserved="24">
-            <h3>Frontend Mini Sprint</h3>
+          <article class="card" data-type="workshop">
+            <div class="event-header">
+              <h3>Frontend Mini Sprint</h3>
+              <span class="event-badge">Seats: 4 / 15</span>
+            </div>
             <p class="meta">April 7, 15:00 · Lab 1</p>
+            <p class="countdown" aria-live="polite"></p>
             <p>Build a static site in teams using HTML, CSS, and JavaScript.</p>
           </article>
         </div>
       </div>
     </section>
-
+    <section class="section" id="contribute">
+      <div class="container">
+        <div class="section-head">
+          <h2>How to contribute</h2>
+          <p>Follow the DS1 workflow: create feature branches, open PRs, comment on reviews, and track issues on the project board.</p>
+        </div>
+        <div class="project-cards">
+          <article class="project-card">
+            <h3>Branch Strategy</h3>
+            <p>Use `develop` for integration and create personal feature branches labeled with your name.</p>
+          </article>
+          <article class="project-card">
+            <h3>Pull Requests</h3>
+            <p>Open PRs into `develop`, request reviews, and add comments for team feedback.</p>
+          </article>
+          <article class="project-card">
+            <h3>Issues & Board</h3>
+            <p>Track bugs, enhancements and docs on the project board with To Do / In Progress / Review / Done.</p>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="section alt" id="gallery">
       <div class="container">
         <h2>Event Gallery</h2>
         <div class="gallery-grid">
-          <div class="tile">Hack Night</div>
-          <div class="tile">Workshop</div>
-          <div class="tile">Panel Talk</div>
-          <div class="tile">Team Session</div>
+          <figure class="tile reveal"><figcaption>Hack Night</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Workshop</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Panel Talk</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Team Session</figcaption></figure>
         </div>
       </div>
     </section>
@@ -96,13 +151,14 @@
         </div>
         <form class="contact-form" id="contactForm" novalidate>
           <label for="name">Name</label>
-          <input id="name" name="name" type="text" required />
+          <input id="name" name="name" type="text" placeholder="Your full name" required />
 
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" required />
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
 
           <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" required></textarea>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us about your question or event request" required></textarea>
+          <p class="form-helper">All fields are required. We will respond within 24 hours.</p>
 
           <button type="submit">Send</button>
           <p id="formMessage" class="form-message" aria-live="polite"></p>
@@ -117,6 +173,8 @@
       <a href="#top">Back to top</a>
     </div>
   </footer>
+
+  <button class="float-top" id="floatTop" aria-label="Back to top">Top</button>
 
   <script src="../js/script.js"></script>
 </body>

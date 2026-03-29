@@ -31,53 +31,153 @@ navMenu.querySelectorAll("a").forEach((link) => {
   });
 });
 
+const cardsContainer = document.getElementById("eventCards");
 const chips = document.querySelectorAll(".chip");
-const cards = document.querySelectorAll("#eventCards .card");
+const sortSelect = document.getElementById("sortSelect");
+const searchInput = document.getElementById("searchInput");
 
-const renderSeatStatus = () => {
-  cards.forEach((card) => {
-    const capacity = Number(card.dataset.capacity);
-    const reserved = Number(card.dataset.reserved);
+const eventData = [
+  {
+    title: "Git & GitHub Bootcamp",
+    type: "workshop",
+    date: "March 31, 16:00",
+    location: "Lab 3",
+    description: "Hands-on branch, PR, and conflict resolution practice.",
+    capacity: 40,
+    reserved: 26,
+  },
+  {
+    title: "DevOps Starter Talk",
+    type: "talk",
+    date: "April 2, 14:30",
+    location: "Hall B",
+    description: "Introduction to CI/CD, containers, and teamwork workflow.",
+    capacity: 60,
+    reserved: 60,
+  },
+  {
+    title: "Tech Career Meetup",
+    type: "network",
+    date: "April 5, 17:00",
+    location: "Library Patio",
+    description: "Meet seniors, alumni, and discuss internship opportunities.",
+    capacity: 35,
+    reserved: 18,
+  },
+  {
+    title: "Frontend Mini Sprint",
+    type: "workshop",
+    date: "April 7, 15:00",
+    location: "Lab 1",
+    description: "Build a static site in teams using HTML, CSS, and JavaScript.",
+    capacity: 28,
+    reserved: 24,
+  },
+];
 
-    if (!capacity || Number.isNaN(reserved)) {
-      return;
-    }
+const sanitizeEventValue = (value) => {
+  const number = Number(value);
+  return Number.isNaN(number) || number < 0 ? 0 : number;
+};
 
-    const safeReserved = Math.max(0, Math.min(reserved, capacity));
-    const remaining = Math.max(0, capacity - safeReserved);
-    const percent = Math.round((safeReserved / capacity) * 100);
-    const isFull = remaining === 0;
+const createEventCard = (event) => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.dataset.type = event.type;
+  card.dataset.capacity = String(event.capacity);
+  card.dataset.reserved = String(event.reserved);
 
-    const seatWrap = document.createElement("div");
-    seatWrap.className = "seat-wrap";
-    seatWrap.innerHTML = `
+  const safeReserved = Math.min(sanitizeEventValue(event.reserved), sanitizeEventValue(event.capacity));
+  const capacityValue = sanitizeEventValue(event.capacity);
+  const remaining = Math.max(0, capacityValue - safeReserved);
+  const percent = capacityValue > 0 ? Math.round((safeReserved / capacityValue) * 100) : 100;
+  const isFull = remaining === 0;
+
+  let statusText = "Available";
+  let statusType = "available";
+  if (capacityValue === 0 || isFull) {
+    statusText = "Full";
+    statusType = "full";
+  } else if (percent >= 80) {
+    statusText = "Almost full";
+    statusType = "warning";
+  }
+
+  card.innerHTML = `
+    <h3>${event.title}</h3>
+    <p class="meta">${event.date} · ${event.location}</p>
+    <p class="status-badge ${statusType}">${statusText}</p>
+    <p>${event.description}</p>
+    <div class="seat-wrap">
       <div class="seat-row">
-        <span class="seat-text">Reserved ${safeReserved}/${capacity} seats</span>
+        <span class="seat-text">Reserved ${safeReserved}/${capacityValue} seats</span>
         <span class="seat-status ${isFull ? "full" : "available"}">${isFull ? "Full" : `${remaining} seats left`}</span>
       </div>
       <div class="seat-track" aria-hidden="true">
         <div class="seat-fill ${isFull ? "full" : ""}" style="width: ${percent}%;"></div>
       </div>
-    `;
+    </div>
+  `;
 
-    card.appendChild(seatWrap);
+  return card;
+};
+
+const renderEvents = (events) => {
+  cardsContainer.innerHTML = "";
+  events.forEach((event) => {
+    cardsContainer.appendChild(createEventCard(event));
   });
 };
 
-renderSeatStatus();
+const getFilteredAndSortedEvents = () => {
+  const selectedFilter = document.querySelector(".chip.active").dataset.filter;
+  const selectedSort = sortSelect.value;
+
+  let filteredEvents = [...eventData];
+  if (selectedFilter !== "all") {
+    filteredEvents = filteredEvents.filter((event) => event.type === selectedFilter);
+  }
+
+  const query = searchInput.value.trim().toLowerCase();
+  if (query) {
+    filteredEvents = filteredEvents.filter((event) => {
+      const target = `${event.title} ${event.location} ${event.description}`.toLowerCase();
+      return target.includes(query);
+    });
+  }
+
+  if (selectedSort === "capacity") {
+    filteredEvents.sort((a, b) => a.capacity - b.capacity);
+  } else if (selectedSort === "remaining") {
+    filteredEvents.sort((a, b) => (a.capacity - a.reserved) - (b.capacity - b.reserved));
+  } else if (selectedSort === "type") {
+    filteredEvents.sort((a, b) => a.type.localeCompare(b.type));
+  }
+
+  return filteredEvents;
+};
+
+const refreshEvents = () => {
+  renderEvents(getFilteredAndSortedEvents());
+};
 
 chips.forEach((chip) => {
   chip.addEventListener("click", () => {
+         } else if (storedTheme === "light") {
+           applyTheme(false);
+         } else {
+           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+           applyTheme(prefersDark);
     chips.forEach((c) => c.classList.remove("active"));
     chip.classList.add("active");
-
-    const filter = chip.dataset.filter;
-    cards.forEach((card) => {
-      const show = filter === "all" || card.dataset.type === filter;
-      card.style.display = show ? "block" : "none";
-    });
+    refreshEvents();
   });
 });
+
+searchInput.addEventListener("input", refreshEvents);
+sortSelect.addEventListener("change", refreshEvents);
+
+renderEvents(eventData);
 
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
