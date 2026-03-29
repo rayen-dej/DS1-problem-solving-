@@ -348,6 +348,22 @@ h1 {
   flex-wrap: wrap;
 }
 
+.footer-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--primary-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
 .site-footer a {
   color: var(--primary-dark);
   text-decoration: none;
