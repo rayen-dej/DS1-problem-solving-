@@ -20,7 +20,7 @@ const kpiEvents = document.getElementById("kpiEvents");
 const kpiSeats = document.getElementById("kpiSeats");
 const kpiCritical = document.getElementById("kpiCritical");
 
-const eventData = [
+const eventData = validateEventData([
   {
     id: "git-bootcamp",
     title: "Git and GitHub Bootcamp",
@@ -65,7 +65,7 @@ const eventData = [
     capacity: 28,
     reserved: 24,
   },
-];
+]);
 
 const favoritesKey = "favoriteEvents";
 const favoriteIds = new Set(JSON.parse(localStorage.getItem(favoritesKey) || "[]"));
@@ -105,6 +105,24 @@ navLinks.forEach((link) => {
 const safeNum = (value) => {
   const parsed = Number(value);
   return Number.isNaN(parsed) || parsed < 0 ? 0 : parsed;
+};
+
+const validateEventData = (events) => {
+  return events.map((event) => {
+    const capacity = safeNum(event.capacity);
+    const reserved = safeNum(event.reserved);
+
+    // Unit test-style assertions
+    console.assert(capacity >= 0, `Event ${event.id}: capacity should be non-negative, got ${event.capacity}`);
+    console.assert(reserved >= 0, `Event ${event.id}: reserved should be non-negative, got ${event.reserved}`);
+    console.assert(reserved <= capacity, `Event ${event.id}: reserved (${reserved}) should not exceed capacity (${capacity})`);
+
+    return {
+      ...event,
+      capacity,
+      reserved,
+    };
+  });
 };
 
 const getEventMetrics = (event) => {
