@@ -157,28 +157,89 @@ const createEventCard = (event) => {
   const metrics = getEventMetrics(event);
   const favorite = favoriteIds.has(event.id);
 
-  card.innerHTML = `
-    <div class="card-head">
-      <h3>${event.title}</h3>
-      <button class="fav-btn ${favorite ? "active" : ""}" type="button" aria-label="Favorite event" data-favorite="${event.id}">★</button>
-    </div>
-    <p class="meta">${event.dateLabel} · ${event.location}</p>
-    <div class="badge-row">
-      <span class="type-badge">${capitalize(event.type)}</span>
-      <span class="status-badge ${metrics.status}">${metrics.status === "full" ? "Full" : metrics.status === "warning" ? "Almost full" : "Open"}</span>
-      <span class="countdown" data-starts-at="${event.startsAt}">${getCountdown(event.startsAt)}</span>
-    </div>
-    <p>${event.description}</p>
-    <div class="seat-wrap">
-      <div class="seat-row">
-        <span class="seat-text">Reserved ${metrics.reserved}/${metrics.capacity} seats</span>
-        <span class="seat-status ${metrics.remaining === 0 ? "full" : "available"}">${metrics.remaining === 0 ? "Full" : `${metrics.remaining} seats left`}</span>
-      </div>
-      <div class="seat-track" aria-hidden="true">
-        <div class="seat-fill ${metrics.remaining === 0 ? "full" : ""}" style="width:${metrics.percent}%;"></div>
-      </div>
-    </div>
-  `;
+  // Card head
+  const cardHead = document.createElement("div");
+  cardHead.className = "card-head";
+
+  const title = document.createElement("h3");
+  title.textContent = event.title;
+  cardHead.appendChild(title);
+
+  const favBtn = document.createElement("button");
+  favBtn.className = `fav-btn ${favorite ? "active" : ""}`;
+  favBtn.type = "button";
+  favBtn.setAttribute("aria-label", "Favorite event");
+  favBtn.dataset.favorite = event.id;
+  favBtn.textContent = "★";
+  cardHead.appendChild(favBtn);
+
+  card.appendChild(cardHead);
+
+  // Meta
+  const meta = document.createElement("p");
+  meta.className = "meta";
+  meta.textContent = `${event.dateLabel} · ${event.location}`;
+  card.appendChild(meta);
+
+  // Badge row
+  const badgeRow = document.createElement("div");
+  badgeRow.className = "badge-row";
+
+  const typeBadge = document.createElement("span");
+  typeBadge.className = "type-badge";
+  typeBadge.textContent = capitalize(event.type);
+  badgeRow.appendChild(typeBadge);
+
+  const statusBadge = document.createElement("span");
+  statusBadge.className = "status-badge";
+  statusBadge.classList.add(metrics.status);
+  statusBadge.textContent = metrics.status === "full" ? "Full" : metrics.status === "warning" ? "Almost full" : "Open";
+  badgeRow.appendChild(statusBadge);
+
+  const countdown = document.createElement("span");
+  countdown.className = "countdown";
+  countdown.dataset.startsAt = event.startsAt;
+  countdown.textContent = getCountdown(event.startsAt);
+  badgeRow.appendChild(countdown);
+
+  card.appendChild(badgeRow);
+
+  // Description
+  const description = document.createElement("p");
+  description.textContent = event.description;
+  card.appendChild(description);
+
+  // Seat wrap
+  const seatWrap = document.createElement("div");
+  seatWrap.className = "seat-wrap";
+
+  const seatRow = document.createElement("div");
+  seatRow.className = "seat-row";
+
+  const seatText = document.createElement("span");
+  seatText.className = "seat-text";
+  seatText.textContent = `Reserved ${metrics.reserved}/${metrics.capacity} seats`;
+  seatRow.appendChild(seatText);
+
+  const seatStatus = document.createElement("span");
+  seatStatus.className = `seat-status ${metrics.remaining === 0 ? "full" : "available"}`;
+  seatStatus.textContent = metrics.remaining === 0 ? "Full" : `${metrics.remaining} seats left`;
+  seatRow.appendChild(seatStatus);
+
+  seatWrap.appendChild(seatRow);
+
+  const seatTrack = document.createElement("div");
+  seatTrack.className = "seat-track";
+  seatTrack.setAttribute("aria-hidden", "true");
+
+  const seatFill = document.createElement("div");
+  seatFill.className = `seat-fill ${metrics.remaining === 0 ? "full" : ""}`;
+  seatFill.style.width = `${metrics.percent}%;`;
+  seatTrack.appendChild(seatFill);
+
+  seatWrap.appendChild(seatTrack);
+
+  card.appendChild(seatWrap);
 
   return card;
 };
@@ -280,34 +341,6 @@ const renderEvents = () => {
   revealNow(cardsContainer.querySelectorAll(".reveal"));
   updateKpis(list);
 };
-
-const floatTop = document.getElementById("floatTop");
-
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 300) {
-    floatTop.classList.add("show");
-  } else {
-    floatTop.classList.remove("show");
-  }
-});
-
-floatTop.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-document.getElementById("currentYear").textContent = new Date().getFullYear();
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('in');
-    }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.reveal').forEach((el) => {
-  observer.observe(el);
-});
 
 chips.forEach((chip) => {
   chip.addEventListener("click", () => {
