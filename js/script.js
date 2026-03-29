@@ -1,3 +1,4 @@
+// DS1 contribution: minor improvements
 const menuBtn = document.getElementById("menuBtn");
 const navMenu = document.getElementById("navMenu");
 const themeToggle = document.getElementById("themeToggle");
@@ -23,6 +24,7 @@ menuBtn.addEventListener("click", () => {
 });
 
 // Close menu after clicking a link on small screens.
+// improvement by SmurfPutin
 navMenu.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     navMenu.classList.remove("open");
@@ -191,6 +193,8 @@ contactForm.addEventListener("submit", (event) => {
   formMessage.textContent = "Message sent successfully (demo mode).";
   contactForm.reset();
 });
+console.log("DS1 project running");
+
 // highlight active nav link on scroll
 const sections = document.querySelectorAll("section");
 const navLinks = document.querySelectorAll(".nav a");
