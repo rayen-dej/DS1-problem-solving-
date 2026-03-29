@@ -2,7 +2,7 @@
 const menuBtn = document.getElementById("menuBtn");
 const navMenu = document.getElementById("navMenu");
 const themeToggle = document.getElementById("themeToggle");
-
+// second contribution
 const applyTheme = (isDark) => {
   document.body.classList.toggle("dark", isDark);
   themeToggle.textContent = isDark ? "Light" : "Dark";
@@ -94,3 +94,25 @@ contactForm.addEventListener("submit", (event) => {
   contactForm.reset();
 });
 console.log("DS1 project running");
+
+// highlight active nav link on scroll
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".nav a");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  sections.forEach((section) => {
+    const sectionTop = section.offsetTop - 100;
+    if (scrollY >= sectionTop) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach((link) => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === "#" + current) {
+      link.classList.add("active");
+    }
+  });
+});
