@@ -187,6 +187,21 @@ h1 {
   gap: 1rem;
 }
 
+.sort-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.sort-group select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.25rem 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
