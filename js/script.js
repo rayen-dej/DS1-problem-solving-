@@ -32,6 +32,7 @@ navMenu.querySelectorAll("a").forEach((link) => {
 const cardsContainer = document.getElementById("eventCards");
 const chips = document.querySelectorAll(".chip");
 const sortSelect = document.getElementById("sortSelect");
+const searchInput = document.getElementById("searchInput");
 
 const eventData = [
   {
@@ -124,6 +125,14 @@ const getFilteredAndSortedEvents = () => {
     filteredEvents = filteredEvents.filter((event) => event.type === selectedFilter);
   }
 
+  const query = searchInput.value.trim().toLowerCase();
+  if (query) {
+    filteredEvents = filteredEvents.filter((event) => {
+      const target = `${event.title} ${event.location} ${event.description}`.toLowerCase();
+      return target.includes(query);
+    });
+  }
+
   if (selectedSort === "capacity") {
     filteredEvents.sort((a, b) => a.capacity - b.capacity);
   } else if (selectedSort === "remaining") {
@@ -147,6 +156,7 @@ chips.forEach((chip) => {
   });
 });
 
+searchInput.addEventListener("input", refreshEvents);
 sortSelect.addEventListener("change", refreshEvents);
 
 renderEvents(eventData);
