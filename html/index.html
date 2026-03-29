@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Campus Pulse Club</title>
-  <meta name="description" content="Student Club and Events mini website for DS1." />
+  <title>Campus Pulse Alpha | DS1 Workflow and Event Experience</title>
+  <meta name="description" content="Campus Pulse Alpha is a DS1 student website with advanced event UX and a clear GitHub workflow showcase." />
+  <meta name="keywords" content="DS1, GitHub workflow, student club, events, pull requests, issues, project board" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
-  <div class="bg-orb bg-orb--one" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--two" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <div class="container nav-wrap">
-      <a class="brand" href="#top">Campus Pulse</a>
+      <a class="brand" href="#top">Campus Pulse Alpha</a>
       <div class="nav-controls">
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark theme" title="Toggle theme">Dark</button>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">Dark</button>
         <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">Menu</button>
       </div>
       <nav class="nav" id="navMenu">
         <a href="#home">Home</a>
         <a href="#events">Events</a>
-        <a href="#contribute">Contribute</a>
+        <a href="#workflow">Workflow</a>
         <a href="#gallery">Gallery</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -33,31 +34,25 @@
 
   <main>
     <section class="hero" id="home">
-      <div class="container hero-content">
-        <p class="eyebrow">Student Club</p>
-        <h1>Learn, Build, and Connect on Campus</h1>
-        <p>
-          Campus Pulse organizes coding, design, and career events for students.
-          Join our activities and grow with the community.
-        </p>
-        <div class="hero-actions">
-          <a class="cta" href="#events">See Upcoming Events</a>
-          <a class="ghost" href="#contribute">How to Contribute</a>
+      <div class="container hero-layout reveal">
+        <div>
+          <p class="eyebrow">DS1 Alpha Build</p>
+          <h1>Creative Event Platform With Real Team Workflow</h1>
+          <p>
+            This version upgrades the DS1 website with a sharper event experience, richer interactions, and a visible GitHub process from issues to review and merge.
+          </p>
+          <div class="hero-actions">
+            <a class="cta" href="#events">Explore Events</a>
+            <a class="ghost" href="#workflow">See Workflow</a>
+          </div>
         </div>
-
-        <div class="stats reveal">
-          <article>
-            <strong>17+</strong>
-            <span>Active Members</span>
-          </article>
-          <article>
-            <strong>11</strong>
-            <span>Events This Semester</span>
-          </article>
-          <article>
-            <strong>92%</strong>
-            <span>PR Review Completion</span>
-          </article>
+        <div class="hero-panel">
+          <h2>Team Pulse</h2>
+          <ul>
+            <li><strong id="kpiEvents">0</strong> upcoming events</li>
+            <li><strong id="kpiSeats">0</strong> seats available</li>
+            <li><strong id="kpiCritical">0</strong> events nearly full</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -65,8 +60,25 @@
     <section class="section" id="events">
       <div class="container">
         <div class="section-head">
-          <h2>Upcoming Events</h2>
-          <div class="chips" role="tablist" aria-label="Event filter">
+          <h2>Event Hub</h2>
+          <p>Filter, search, sort, and favorite events. Occupancy and countdown update dynamically.</p>
+        </div>
+
+        <div class="event-toolbar reveal">
+          <div class="control-block">
+            <label for="searchInput">Search</label>
+            <input id="searchInput" type="search" placeholder="Name, location, or topic" aria-label="Search events" />
+          </div>
+          <div class="control-block">
+            <label for="sortSelect">Sort</label>
+            <select id="sortSelect" aria-label="Sort events">
+              <option value="date">Date</option>
+              <option value="capacity">Capacity</option>
+              <option value="remaining">Seats left</option>
+              <option value="type">Type</option>
+            </select>
+          </div>
+          <div class="control-block chips" role="tablist" aria-label="Event filter">
             <button class="chip active" data-filter="all">All</button>
             <button class="chip" data-filter="workshop">Workshops</button>
             <button class="chip" data-filter="talk">Talks</button>
@@ -74,90 +86,85 @@
           </div>
         </div>
 
-        <div class="cards" id="eventCards">
-          <article class="card reveal" data-type="workshop" data-capacity="40" data-reserved="26" data-date="2026-03-31T16:00:00">
-            <h3>Git & GitHub Bootcamp</h3>
-            <p class="meta">March 31, 16:00 · Lab 3</p>
-            <p class="countdown" aria-live="polite"></p>
-            <p>Hands-on branch, PR, and conflict resolution practice.</p>
-          </article>
-          <article class="card reveal" data-type="talk" data-capacity="60" data-reserved="60" data-date="2026-04-02T14:30:00">
-            <h3>DevOps Starter Talk</h3>
-            <p class="meta">April 2, 14:30 · Hall B</p>
-            <p class="countdown" aria-live="polite"></p>
-            <p>Introduction to CI/CD, containers, and teamwork workflow.</p>
-          </article>
-          <article class="card reveal" data-type="network" data-capacity="35" data-reserved="18" data-date="2026-04-05T17:00:00">
-            <h3>Tech Career Meetup</h3>
-            <p class="meta">April 5, 17:00 · Library Patio</p>
-            <p class="countdown" aria-live="polite"></p>
-            <p>Meet seniors, alumni, and discuss internship opportunities.</p>
-          </article>
-          <article class="card reveal" data-type="workshop" data-capacity="28" data-reserved="24" data-date="2026-04-07T15:00:00">
-            <h3>Frontend Mini Sprint</h3>
-            <p class="meta">April 7, 15:00 · Lab 1</p>
-            <p class="countdown" aria-live="polite"></p>
-            <p>Build a static site in teams using HTML, CSS, and JavaScript.</p>
-          </article>
-        </div>
+        <div class="cards" id="eventCards"></div>
       </div>
     </section>
 
-    <section class="section" id="contribute">
+    <section class="section alt" id="workflow">
       <div class="container">
         <div class="section-head">
-          <h2>How to Contribute</h2>
-          <p>Use the DS1 workflow: open issues, work on feature branches, and submit reviewed pull requests.</p>
+          <h2>DS1 Workflow Improvements</h2>
+          <p>The team process is visible here so reviewers can verify PR discipline, issues flow, and project board tracking.</p>
         </div>
-        <div class="project-cards">
-          <article class="project-card reveal">
-            <h3>1. Pick an Issue</h3>
-            <p>Choose tasks from the project board and assign yourself before coding.</p>
+
+        <div class="workflow-grid">
+          <article class="workflow-card reveal">
+            <h3>Branch and Build</h3>
+            <p>Create feature branches from develop and commit with meaningful prefixes such as feat, fix, or docs.</p>
           </article>
-          <article class="project-card reveal">
-            <h3>2. Branch & Build</h3>
-            <p>Create a feature branch, commit cleanly, and keep your branch in sync with develop.</p>
+          <article class="workflow-card reveal">
+            <h3>PR and Review</h3>
+            <p>Every feature goes through pull requests with at least one reviewer and discussion before merge.</p>
           </article>
-          <article class="project-card reveal">
-            <h3>3. PR & Review</h3>
-            <p>Open a pull request, request review, and improve from teammate feedback.</p>
+          <article class="workflow-card reveal">
+            <h3>Issues and Board</h3>
+            <p>All tasks start as issues and move across the board columns: To Do, In Progress, Review, and Done.</p>
           </article>
+        </div>
+
+        <div class="board-preview reveal" aria-label="Project board preview">
+          <div><h4>To Do</h4><p>Refine gallery assets</p></div>
+          <div><h4>In Progress</h4><p>Form feedback polish</p></div>
+          <div><h4>Review</h4><p>Event badge consistency</p></div>
+          <div><h4>Done</h4><p>Event search and sorting</p></div>
         </div>
       </div>
     </section>
 
-    <section class="section alt" id="gallery">
+    <section class="section" id="gallery">
       <div class="container">
-        <h2>Event Gallery</h2>
+        <div class="section-head">
+          <h2>Moments Gallery</h2>
+          <p>Visual highlights from workshops, talks, and networking sessions.</p>
+        </div>
         <div class="gallery-grid">
           <figure class="tile reveal"><figcaption>Hack Night</figcaption></figure>
-          <figure class="tile reveal"><figcaption>Workshop</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Live Coding Sprint</figcaption></figure>
           <figure class="tile reveal"><figcaption>Panel Talk</figcaption></figure>
-          <figure class="tile reveal"><figcaption>Team Session</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Mentor Meetup</figcaption></figure>
         </div>
       </div>
     </section>
 
     <section class="section" id="contact">
       <div class="container contact-wrap">
-        <div>
-          <h2>Contact the Club</h2>
+        <div class="reveal">
+          <h2>Contact The Club</h2>
           <p>Email: campuspulse@university.edu</p>
           <p>Office: Building C, Room 14</p>
         </div>
-        <form class="contact-form" id="contactForm" novalidate>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
           <label for="name">Name</label>
-          <input id="name" name="name" type="text" placeholder="Enter your full name" required />
+          <input id="name" name="name" type="text" placeholder="Your full name" required />
 
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" placeholder="name@example.com" required />
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic" required>
+            <option value="">Choose a topic</option>
+            <option value="event">Event registration</option>
+            <option value="workflow">Workflow contribution</option>
+            <option value="partner">Partnership</option>
+          </select>
 
           <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" placeholder="Tell us which event you want to attend" required></textarea>
+          <textarea id="message" name="message" rows="4" maxlength="260" placeholder="Tell us your idea or request" required></textarea>
+          <p class="counter" id="messageCounter">0 / 260</p>
+          <p class="form-helper">All fields are required. Team replies within 24 hours.</p>
 
-          <p class="helper-text">All fields are required to send your request.</p>
-
-          <button type="submit">Send</button>
+          <button type="submit">Send Message</button>
           <p id="formMessage" class="form-message" aria-live="polite"></p>
         </form>
       </div>
@@ -166,7 +173,7 @@
 
   <footer class="site-footer">
     <div class="container footer-wrap">
-      <p>Campus Pulse Club · <span id="currentYear">2026</span></p>
+      <p>Campus Pulse Club · <span id="currentYear">2026</span> · DS1 Alpha</p>
       <a href="#top">Back to top</a>
     </div>
   </footer>
