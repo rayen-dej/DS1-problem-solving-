@@ -6,10 +6,10 @@ It is built for DS1 (Problem Solving DevOps) with focus on Git/GitHub collaborat
 
 ## Team Members
 Team Leader: [Derbali Rayen]
--Member 2: Abidi Mouafek
--Member 3: Hedhly Tasnime
--Member 4: Mousa Tasnime
--Member 5: Harrath Khalil
+- Member 2: Abidi Mouafek
+- Member 3: Hedhly Tasnime
+- Member 4: Mousa Tasnime
+- Member 5: Harrath Khalil
 
 ## Project Structure
 - html/
