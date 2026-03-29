@@ -17,19 +17,16 @@
 }
 
 body.dark {
-  --bg: #131111;
-  --surface: #1c1716;
-  --surface-strong: #231d1b;
-  --text: #f4efec;
-  --muted: #b7a9a3;
-  --primary: #ff7f50;
-  --primary-dark: #ff9f7a;
-  --accent: #4ec7d1;
-  --line: #3a2f2c;
-  --header-bg: rgba(18, 15, 14, 0.86);
-  --tile-bg: linear-gradient(140deg, #2b211f, #362927);
-  --alt-bg: rgba(35, 27, 24, 0.56);
-  --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --bg: #0e1320;
+  --surface: #161d2e;
+  --text: #e9eefc;
+    --primary: #28b5a2;
+  --primary-dark: #1c8f80;
+  --line: #2a3552;
+  --header-bg: rgba(13, 19, 34, 0.9);
+  --tile-bg: linear-gradient(140deg, #1a2438, #222f4b);
+  --alt-bg: rgba(19, 27, 45, 0.78);
+  --shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
   --ok: #37c47f;
   --danger: #ff6f84;
 }
@@ -625,6 +622,12 @@ h1 {
   color: var(--primary-dark);
   font-size: 0.9rem;
   font-weight: 700;
+}
+
+.helper-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
 .site-footer {
