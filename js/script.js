@@ -161,6 +161,11 @@ const refreshEvents = () => {
 
 chips.forEach((chip) => {
   chip.addEventListener("click", () => {
+         } else if (storedTheme === "light") {
+           applyTheme(false);
+         } else {
+           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+           applyTheme(prefersDark);
     chips.forEach((c) => c.classList.remove("active"));
     chip.classList.add("active");
     refreshEvents();
