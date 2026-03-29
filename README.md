@@ -144,6 +144,60 @@ The team uses a GitHub Project Board to track all tasks from creation through co
 - Each student opens 2 PRs and comments on 2 PRs from teammates
 - Team creates at least 8 issues and tracks them on Project Board
 
+## Commit Message Standard
+
+For final submission, all commit messages should use one of these prefixes:
+- feat: new feature or user-visible improvement
+- fix: bug correction
+- docs: documentation updates
+- style: formatting or non-functional UI/CSS adjustments
+- refactor: code restructuring without behavior change
+
+Recommended format:
+- <prefix>: short imperative summary
+- Optional scope style: <prefix>(scope): short summary
+
+Valid examples:
+- feat: add navbar dark theme toggle with persistent state
+- fix: remove duplicated legacy CSS block breaking layout rendering
+- docs: finalize DS1 submission status for rayen-dej
+- style: improve UI text clarity and perform code cleanup
+- refactor: simplify event rendering pipeline
+
+## Good Commit Message Examples Used In This Project
+
+The repository already contains professional commit messages such as:
+1. feat: add navbar dark theme toggle with persistent state
+2. feat: dynamic event cards model, sort + filter + safe capacity calculations
+3. fix: remove duplicated legacy CSS block breaking layout rendering
+4. docs: strengthen README for strict DS1 verification workflow
+5. docs: finalize DS1 submission status for rayen-dej
+6. feat(event): add occupancy status badges for event seats
+
+## Contributor Identity Mapping (Transparency Note)
+
+Some members contributed from multiple Git identities (different name/email settings).
+This mapping is provided to avoid grading ambiguity.
+
+| Student | Identity Variants Seen In History |
+| --- | --- |
+| Derbali Rayen | Rayen <rayenderbali98@gmail.com>, rayen-dej <122945088+rayen-dej@users.noreply.github.com>, rayen-dej <rayenderbali98@gmail.com> |
+| Abidi Mouafek | MWF9 <Mouafek.ABIDI@esprit.TN> |
+| Hedhly Tasnime | tasnim hedhli <tasnimehedhhly@gmail.com>, tasnimehedhhly-ui <tasnimehedhhly@gmail.com> |
+| Harrath Khalil | SmurfPutin <kharrath2@gmail.com>, Khalil <111258550+SmurfPutin@users.noreply.github.com> |
+
+## Final Contribution Checklist Per Student (Oral Presentation Ready)
+
+Use this checklist during final defense:
+
+| Student | 2+ Branches | 5+ Meaningful Commits | 2 PRs Created | 2 PR Comments | 2 Issues Resolved |
+| --- | --- | --- | --- | --- | --- |
+| Derbali Rayen | Yes | Yes | Yes | Verify on GitHub | Verify on GitHub |
+| Abidi Mouafek (MWF9) | Yes | Yes | Yes | Verify on GitHub | Yes |
+| Hedhly Tasnime | Yes | Yes | Verify on GitHub | Verify on GitHub | Verify on GitHub |
+| Mousa Tasnime | Verify on GitHub | Verify on GitHub | Verify on GitHub | Verify on GitHub | Verify on GitHub |
+| Harrath Khalil | Yes | Yes | Verify on GitHub | Verify on GitHub | Verify on GitHub |
+
 ## Final DS1 Submission Status (rayen-dej)
 
 ### Verified Evidence From Repository History
