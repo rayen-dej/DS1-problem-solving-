@@ -140,6 +140,12 @@ const getCountdown = (isoDate) => {
   return `Starts in ${days}d ${hours}h`;
 };
 
+const updateCountdownNodes = () => {
+  cardsContainer.querySelectorAll("[data-starts-at]").forEach((node) => {
+    node.textContent = getCountdown(node.getAttribute("data-starts-at"));
+  });
+};
+
 const capitalize = (value) => value.charAt(0).toUpperCase() + value.slice(1);
 
 const createEventCard = (event) => {
@@ -159,7 +165,7 @@ const createEventCard = (event) => {
     <div class="badge-row">
       <span class="type-badge">${capitalize(event.type)}</span>
       <span class="status-badge ${metrics.status}">${metrics.status === "full" ? "Full" : metrics.status === "warning" ? "Almost full" : "Open"}</span>
-      <span class="countdown">${getCountdown(event.startsAt)}</span>
+      <span class="countdown" data-starts-at="${event.startsAt}">${getCountdown(event.startsAt)}</span>
     </div>
     <p>${event.description}</p>
     <div class="seat-wrap">
@@ -254,6 +260,17 @@ const revealNow = (nodeList) => {
 const renderEvents = () => {
   const list = getFilteredSortedEvents();
   cardsContainer.innerHTML = "";
+
+  if (list.length === 0) {
+    cardsContainer.innerHTML = `
+      <article class="empty-state" role="status" aria-live="polite">
+        <h3>No events found</h3>
+        <p>Try another keyword, change sorting, or switch filter back to All.</p>
+      </article>
+    `;
+    updateKpis(list);
+    return;
+  }
 
   list.forEach((event) => {
     cardsContainer.appendChild(createEventCard(event));
@@ -351,4 +368,5 @@ floatTop.addEventListener("click", () => {
 currentYear.textContent = String(new Date().getFullYear());
 
 renderEvents();
+setInterval(updateCountdownNodes, 60 * 1000);
 revealNow(document.querySelectorAll(".hero-layout.reveal, .workflow-card.reveal, .board-preview.reveal, .tile.reveal, .contact-form.reveal"));

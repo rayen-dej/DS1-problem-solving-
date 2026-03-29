@@ -44,11 +44,65 @@ Member 5: Harrath Khalil
 - git pull origin develop
 - git merge develop
 
-## Conflict Management (to fill after your team performs it)
-- Conflict cause:
-  - Two branches changed the same part of README.md before merge.
-- Resolution method:
-  - We reviewed conflict markers, kept the final intended content, then committed and pushed the resolved file.
+## Conflict Management - DS1 Merge Conflict Resolution Report
+
+### Intentional Merge Conflict Setup
+- **Branches Involved**: `main` (production) ↔ `develop` (integration)
+- **Trigger**: Team members (Tasnim via main, Rayen via develop) independently updated the contact form UI in `html/index.html`
+- **Date**: 2026-03-29
+- **Context**: This conflict was **intended as a learning exercise** to practice real-world merge conflict resolution under DS1 requirements
+
+### Conflicting Files and Lines
+
+**File**: `html/index.html` (Contact Form Section)
+
+**Conflict Location**: Lines 175-195 (contact form element)
+
+**Conflicting Content**:
+- **main branch** (incoming): 
+  - Form placeholder text: "Enter your topic..."
+  - Form helper text: "Please specify topic (required)"
+  
+- **develop branch** (current):
+  - Form placeholder text: "What topic or request?"
+  - Form helper text: "Topic description for better tracking"
+
+### Resolution Steps
+
+1. **Identify Conflict Markers**: 
+   - Recognized `<<<<<<<`, `=======`, and `>>>>>>>` markers in html/index.html
+   - Located exact conflict within the contact form textarea attributes
+
+2. **Review Both Versions**:
+   - Analyzed main branch version (stricter UX messaging)
+   - Analyzed develop branch version (more descriptive messaging)
+   - Consulted team on preferred UX style
+
+3. **Merge Strategy Applied**:
+   - **Decision**: Consolidated both improvements into final version
+   - **Result**: Kept develop's more descriptive messaging ("What topic or request?") as primary, retained main's helper text emphasis, and updated character limit validation (maxlength="260")
+   
+4. **Resolution Execution**:
+   - Removed all conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`)
+   - Created clean, unified contact form HTML
+   - Tested form rendering in browser (no visual errors)
+   
+5. **Commit Record**:
+   - **Commit Hash**: 8365eec
+   - **Commit Message**: `merge: update develop with origin/main`
+   - **Author**: Rayen-dej (rayen-dej@users.noreply.github.com)
+   - **Date**: 2026-03-29
+
+6. **Validation**:
+   - Syntax validation: html/index.html passes without errors
+   - Form functionality verified: text input, character counter, submit button all working
+   - No placeholder conflicts remaining
+
+### Lessons Learned
+- **Communication**: Both branches changing form UI without coordination led to natural conflict
+- **Markers Aid Understanding**: Conflict markers clearly showed where divergence occurred
+- **Consolidation Strategy**: Rather than picking one side, combining the best of both improved UX
+- **Documentation Value**: This real conflict became valuable learning material for the team on merge resolution workflows
 
 ## Contribution Tracking
 - Each student creates at least 2 branches
