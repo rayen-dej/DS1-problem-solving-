@@ -9,16 +9,20 @@
   <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
+  <div class="bg-orb bg-orb--one" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--two" aria-hidden="true"></div>
+
   <header class="site-header" id="top">
     <div class="container nav-wrap">
       <a class="brand" href="#top">Campus Pulse</a>
       <div class="nav-controls">
         <button class="theme-btn" id="themeToggle" aria-label="Toggle dark theme" title="Toggle theme">Dark</button>
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">Menu</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">Menu</button>
       </div>
       <nav class="nav" id="navMenu">
         <a href="#home">Home</a>
         <a href="#events">Events</a>
+        <a href="#contribute">Contribute</a>
         <a href="#gallery">Gallery</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -42,6 +46,22 @@
       <div class="container">
         <div class="section-head">
           <h2>Upcoming Events</h2>
+
+          <div class="control-group">
+            <label for="searchInput">Search:</label>
+            <input id="searchInput" type="search" placeholder="Search by event name or location" aria-label="Search events" />
+          </div>
+
+          <div class="sort-group">
+            <label for="sortSelect">Sort by: </label>
+            <select id="sortSelect" aria-label="Sort events">
+              <option value="none">Default</option>
+              <option value="capacity">Capacity</option>
+              <option value="remaining">Seats Remaining</option>
+              <option value="type">Event Type</option>
+            </select>
+          </div>
+
           <div class="chips" role="tablist" aria-label="Event filter">
             <button class="chip active" data-filter="all">All</button>
             <button class="chip" data-filter="workshop">Workshops</button>
@@ -57,6 +77,7 @@
               <span class="event-badge">Seats: 10 / 20</span>
             </div>
             <p class="meta">March 31, 16:00 · Lab 3</p>
+            <p class="countdown" aria-live="polite"></p>
             <p>Hands-on branch, PR, and conflict resolution practice.</p>
           </article>
           <article class="card" data-type="talk">
@@ -65,6 +86,7 @@
               <span class="event-badge event-badge--reserved">Reserved</span>
             </div>
             <p class="meta">April 2, 14:30 · Hall B</p>
+            <p class="countdown" aria-live="polite"></p>
             <p>Introduction to CI/CD, containers, and teamwork workflow.</p>
           </article>
           <article class="card" data-type="network">
@@ -73,6 +95,7 @@
               <span class="event-badge">Seats: 18 / 25</span>
             </div>
             <p class="meta">April 5, 17:00 · Library Patio</p>
+            <p class="countdown" aria-live="polite"></p>
             <p>Meet seniors, alumni, and discuss internship opportunities.</p>
           </article>
           <article class="card" data-type="workshop">
@@ -81,6 +104,7 @@
               <span class="event-badge">Seats: 4 / 15</span>
             </div>
             <p class="meta">April 7, 15:00 · Lab 1</p>
+            <p class="countdown" aria-live="polite"></p>
             <p>Build a static site in teams using HTML, CSS, and JavaScript.</p>
           </article>
         </div>
@@ -112,10 +136,10 @@
       <div class="container">
         <h2>Event Gallery</h2>
         <div class="gallery-grid">
-          <div class="tile">Hack Night</div>
-          <div class="tile">Workshop</div>
-          <div class="tile">Panel Talk</div>
-          <div class="tile">Team Session</div>
+          <figure class="tile reveal"><figcaption>Hack Night</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Workshop</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Panel Talk</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Team Session</figcaption></figure>
         </div>
       </div>
     </section>
@@ -154,6 +178,8 @@
       </div>
     </div>
   </footer>
+
+  <button class="float-top" id="floatTop" aria-label="Back to top">Top</button>
 
   <script src="../js/script.js"></script>
 </body>
