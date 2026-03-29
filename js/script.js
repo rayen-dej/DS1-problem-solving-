@@ -125,6 +125,7 @@ const validateEventData = (events) => {
   });
 };
 
+// Derive normalized occupancy values used by badges, progress bar, and KPIs.
 const getEventMetrics = (event) => {
   const capacity = safeNum(event.capacity);
   const reserved = Math.min(safeNum(event.reserved), capacity);
