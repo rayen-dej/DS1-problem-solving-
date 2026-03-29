@@ -284,9 +284,26 @@ h1 {
   gap: 1rem;
 }
 
-.section-head p {
-  max-width: 64ch;
-  color: var(--muted);
+.control-group,
+.sort-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.control-group input,
+.sort-group select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.25rem 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+}
+  border-radius: 8px;
+  padding: 0.25rem 0.5rem;
+  background: var(--surface);
+  color: var(--text);
 }
 
 .chips {
@@ -382,6 +399,32 @@ h1 {
 .seat-status.available {
   color: var(--ok);
   border-color: var(--ok);
+}
+
+.status-badge {
+  display: inline-block;
+  margin-top: 0.4rem;
+  margin-bottom: 0.35rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.status-badge.available {
+  background: #daf9ea;
+  color: #127a4a;
+}
+
+.status-badge.warning {
+  background: #fff5cf;
+  color: #8a5c0c;
+}
+
+.status-badge.full {
+  background: #ffe7e9;
+  color: #a52436;
 }
 
 .seat-status.full {

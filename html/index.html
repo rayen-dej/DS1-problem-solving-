@@ -66,6 +66,22 @@
       <div class="container">
         <div class="section-head">
           <h2>Upcoming Events</h2>
+
+          <div class="control-group">
+            <label for="searchInput">Search:</label>
+            <input id="searchInput" type="search" placeholder="Search by event name or location" aria-label="Search events" />
+          </div>
+
+          <div class="sort-group">
+            <label for="sortSelect">Sort by: </label>
+            <select id="sortSelect" aria-label="Sort events">
+              <option value="none">Default</option>
+              <option value="capacity">Capacity</option>
+              <option value="remaining">Seats Remaining</option>
+              <option value="type">Event Type</option>
+            </select>
+          </div>
+
           <div class="chips" role="tablist" aria-label="Event filter">
             <button class="chip active" data-filter="all">All</button>
             <button class="chip" data-filter="workshop">Workshops</button>
