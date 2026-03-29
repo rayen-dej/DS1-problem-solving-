@@ -64,13 +64,60 @@ const renderSeatStatus = () => {
 
 renderSeatStatus();
 
+const updateCountdowns = () => {
+  const now = new Date();
+  cards.forEach((card) => {
+    const dateStr = card.dataset.date;
+    if (!dateStr) return;
+    // Event times are in Africa/Tunis timezone (UTC+1), append +01:00 to parse as absolute time
+    const eventDate = new Date(dateStr + '+01:00');
+    const diff = eventDate - now;
+    const countdownEl = card.querySelector('.countdown');
+    if (!countdownEl) return;
+    if (diff <= 0) {
+      countdownEl.textContent = 'Event started';
+      return;
+    }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    countdownEl.textContent = `${days}d ${hours}h ${minutes}m left`;
+  });
+};
+
+updateCountdowns();
+setInterval(updateCountdowns, 60000); // update every minute
+
+const floatTop = document.getElementById("floatTop");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 300) {
+    floatTop.classList.add("show");
+  } else {
+    floatTop.classList.remove("show");
+  }
+});
+
+floatTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach((el) => {
+  observer.observe(el);
+});
+
 chips.forEach((chip) => {
   chip.addEventListener("click", () => {
-         } else if (storedTheme === "light") {
-           applyTheme(false);
-         } else {
-           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-           applyTheme(prefersDark);
     chips.forEach((c) => c.classList.remove("active"));
     chip.classList.add("active");
 
