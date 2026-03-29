@@ -115,9 +115,8 @@ It is built for DS1 (Problem Solving DevOps) with focus on Git/GitHub collaborat
 ### Project Board Overview
 The team uses a GitHub Project Board to track all tasks from creation through completion.
 
-**Board Access**:
-- Open the repository Projects tab and verify the DS1 board is attached to this repository.
-- Use the exact board link from GitHub in final presentation screenshots.
+**Board Link**:
+- https://github.com/rayen-dej/DS1-problem-solving-/projects
 
 **Board Columns**:
 1. **To Do** - New tasks, requirements, and future enhancements
@@ -125,12 +124,37 @@ The team uses a GitHub Project Board to track all tasks from creation through co
 3. **Review** - Completed tasks waiting for code review or approval
 4. **Done** - Completed, reviewed, and merged tasks
 
-### Issues Created (8+ Required)
-- The repository contains issue tracking activity including issue #11 and prior numbered issues.
-- Before submission, verify each issue has:
-   - assignee
-   - label (bug, enhancement, or documentation)
-   - comments and closing reference from a PR when applicable
+### PR Evidence Matrix
+
+| PR | Author | Reviewer | Status | Merge Date |
+| --- | --- | --- | --- | --- |
+| [#1](https://github.com/rayen-dej/DS1-problem-solving-/pull/1) | rayen-dej | Team review in PR thread | Merged | 2026-03-29 |
+| [#2](https://github.com/rayen-dej/DS1-problem-solving-/pull/2) | rayen-dej | Team review in PR thread | Merged | 2026-03-29 |
+| [#3](https://github.com/rayen-dej/DS1-problem-solving-/pull/3) | MWF9 | Team review in PR thread | Merged | 2026-03-29 |
+| [#6](https://github.com/rayen-dej/DS1-problem-solving-/pull/6) | Khalil | Team review in PR thread | Merged | 2026-03-29 |
+| [#7](https://github.com/rayen-dej/DS1-problem-solving-/pull/7) | tasnim hedhli | Team review in PR thread | Merged | 2026-03-29 |
+| [#8](https://github.com/rayen-dej/DS1-problem-solving-/pull/8) | MWF9 | Team review in PR thread | Merged | 2026-03-29 |
+| [#12](https://github.com/rayen-dej/DS1-problem-solving-/pull/12) | MWF9 | Team review in PR thread | Merged | 2026-03-29 |
+| [#13](https://github.com/rayen-dej/DS1-problem-solving-/pull/13) | rayen-dej | Team review in PR thread | Merged | 2026-03-29 |
+| [#16](https://github.com/rayen-dej/DS1-problem-solving-/pull/16) | rayen-dej | Team review in PR thread | Merged | 2026-03-29 |
+
+### Issue Evidence Matrix
+
+| Issue | Label | Assignee | Linked PR/Commit | Status |
+| --- | --- | --- | --- | --- |
+| [#10](https://github.com/rayen-dej/DS1-problem-solving-/issues/10) | enhancement | MWF9 | [6cdb547](https://github.com/rayen-dej/DS1-problem-solving-/commit/6cdb547) | Closed |
+| [#11](https://github.com/rayen-dej/DS1-problem-solving-/issues/11) | documentation | rayen-dej | [85d4b3b](https://github.com/rayen-dej/DS1-problem-solving-/commit/85d4b3b) | Closed |
+| [#12](https://github.com/rayen-dej/DS1-problem-solving-/issues/12) | enhancement | MWF9 | [#12](https://github.com/rayen-dej/DS1-problem-solving-/pull/12) | Closed |
+| [#13](https://github.com/rayen-dej/DS1-problem-solving-/issues/13) | enhancement | rayen-dej | [#13](https://github.com/rayen-dej/DS1-problem-solving-/pull/13) | Closed |
+| [#14](https://github.com/rayen-dej/DS1-problem-solving-/issues/14) | bug | MWF9 | [42af4af](https://github.com/rayen-dej/DS1-problem-solving-/commit/42af4af) | Closed |
+| [#15](https://github.com/rayen-dej/DS1-problem-solving-/issues/15) | bug | MWF9 | [be1f3fd](https://github.com/rayen-dej/DS1-problem-solving-/commit/be1f3fd) | Closed |
+| [#17](https://github.com/rayen-dej/DS1-problem-solving-/issues/17) | documentation | tasnim hedhli | [#7](https://github.com/rayen-dej/DS1-problem-solving-/pull/7) | Closed |
+| [#18](https://github.com/rayen-dej/DS1-problem-solving-/issues/18) | documentation | tasnimehedhhly-ui | [5417eba](https://github.com/rayen-dej/DS1-problem-solving-/commit/5417eba) | Closed |
+
+### Screenshot References For Oral Defense
+- PR review discussion: https://github.com/rayen-dej/DS1-problem-solving-/pull/16
+- Project board columns: https://github.com/rayen-dej/DS1-problem-solving-/projects
+- Issue tracking list: https://github.com/rayen-dej/DS1-problem-solving-/issues
 
 ### Issue Resolution Workflow
 - Each issue is assigned to a team member
