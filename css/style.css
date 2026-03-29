@@ -10,6 +10,8 @@
   --tile-bg: linear-gradient(140deg, #ffffff, #eef8ff);
   --alt-bg: rgba(255, 255, 255, 0.65);
   --shadow: 0 8px 20px rgba(15, 35, 70, 0.06);
+  --ok: #1b9a59;
+  --danger: #cb3d53;
 }
 
 body.dark {
@@ -24,6 +26,8 @@ body.dark {
   --tile-bg: linear-gradient(140deg, #1a2438, #222f4b);
   --alt-bg: rgba(19, 27, 45, 0.78);
   --shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  --ok: #37c47f;
+  --danger: #ff6f84;
 }
 
 * {
@@ -219,6 +223,61 @@ h1 {
   color: var(--primary);
   font-weight: 600;
   font-size: 0.9rem;
+}
+
+.seat-wrap {
+  margin-top: 0.7rem;
+  border-top: 1px dashed var(--line);
+  padding-top: 0.7rem;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.seat-text {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.seat-status {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+}
+
+.seat-status.available {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+.seat-status.full {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.seat-track {
+  margin-top: 0.45rem;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.seat-fill {
+  height: 100%;
+  width: 0;
+  background: var(--ok);
+}
+
+.seat-fill.full {
+  background: var(--danger);
 }
 
 .gallery-grid {

@@ -32,6 +32,38 @@ navMenu.querySelectorAll("a").forEach((link) => {
 const chips = document.querySelectorAll(".chip");
 const cards = document.querySelectorAll("#eventCards .card");
 
+const renderSeatStatus = () => {
+  cards.forEach((card) => {
+    const capacity = Number(card.dataset.capacity);
+    const reserved = Number(card.dataset.reserved);
+
+    if (!capacity || Number.isNaN(reserved)) {
+      return;
+    }
+
+    const safeReserved = Math.max(0, Math.min(reserved, capacity));
+    const remaining = Math.max(0, capacity - safeReserved);
+    const percent = Math.round((safeReserved / capacity) * 100);
+    const isFull = remaining === 0;
+
+    const seatWrap = document.createElement("div");
+    seatWrap.className = "seat-wrap";
+    seatWrap.innerHTML = `
+      <div class="seat-row">
+        <span class="seat-text">Reserved ${safeReserved}/${capacity} seats</span>
+        <span class="seat-status ${isFull ? "full" : "available"}">${isFull ? "Full" : `${remaining} seats left`}</span>
+      </div>
+      <div class="seat-track" aria-hidden="true">
+        <div class="seat-fill ${isFull ? "full" : ""}" style="width: ${percent}%;"></div>
+      </div>
+    `;
+
+    card.appendChild(seatWrap);
+  });
+};
+
+renderSeatStatus();
+
 chips.forEach((chip) => {
   chip.addEventListener("click", () => {
     chips.forEach((c) => c.classList.remove("active"));
