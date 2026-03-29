@@ -91,9 +91,20 @@ const createEventCard = (event) => {
   const percent = capacityValue > 0 ? Math.round((safeReserved / capacityValue) * 100) : 100;
   const isFull = remaining === 0;
 
+  let statusText = "Available";
+  let statusType = "available";
+  if (capacityValue === 0 || isFull) {
+    statusText = "Full";
+    statusType = "full";
+  } else if (percent >= 80) {
+    statusText = "Almost full";
+    statusType = "warning";
+  }
+
   card.innerHTML = `
     <h3>${event.title}</h3>
     <p class="meta">${event.date} · ${event.location}</p>
+    <p class="status-badge ${statusType}">${statusText}</p>
     <p>${event.description}</p>
     <div class="seat-wrap">
       <div class="seat-row">
