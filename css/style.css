@@ -91,7 +91,12 @@ h3,
   z-index: 40;
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.84);
   background: color-mix(in srgb, var(--surface) 84%, transparent);
+}
+
+body.dark .site-header {
+  background: rgba(23, 31, 42, 0.88);
 }
 
 .nav-wrap {
@@ -247,7 +252,12 @@ h1 {
 .alt {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+  background: #f8faf8;
   background: color-mix(in srgb, var(--surface) 75%, transparent);
+}
+
+body.dark .alt {
+  background: #121a25;
 }
 
 .section-head {
@@ -376,6 +386,7 @@ h1 {
 }
 
 .fav-btn.active {
+  border-color: var(--primary);
   color: var(--primary);
   border-color: color-mix(in srgb, var(--primary) 55%, var(--line));
 }
@@ -406,27 +417,36 @@ h1 {
 
 .status-badge.available {
   color: var(--ok);
+  background: rgba(27, 154, 89, 0.15);
   background: color-mix(in srgb, var(--ok) 15%, transparent);
 }
 
 .status-badge.warning {
   color: var(--warn);
+  background: rgba(175, 123, 9, 0.16);
   background: color-mix(in srgb, var(--warn) 16%, transparent);
 }
 
 .status-badge.full {
   color: var(--danger);
+  background: rgba(204, 63, 80, 0.16);
   background: color-mix(in srgb, var(--danger) 16%, transparent);
 }
 
 .type-badge {
   color: var(--accent);
+  background: rgba(15, 143, 141, 0.16);
   background: color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 .countdown {
   color: var(--text);
+  background: rgba(20, 22, 22, 0.08);
   background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+body.dark .countdown {
+  background: rgba(236, 242, 255, 0.12);
 }
 
 .seat-wrap {
@@ -540,6 +560,7 @@ h1 {
   min-height: 145px;
   border-radius: 14px;
   border: 1px solid var(--line);
+  background: linear-gradient(155deg, #d6ecea 0%, #f6ddd4 100%);
   background:
     linear-gradient(155deg, color-mix(in srgb, var(--accent) 22%, #fff) 0%, color-mix(in srgb, var(--primary) 24%, #fff) 100%);
   display: grid;
@@ -548,13 +569,23 @@ h1 {
   box-shadow: var(--shadow);
 }
 
+body.dark .tile {
+  background: linear-gradient(155deg, #264743 0%, #4a2f2a 100%);
+}
+
 .tile figcaption {
   padding: 0.2rem 0.52rem;
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 700;
+  border: 1px solid rgba(216, 226, 223, 0.7);
   border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background: rgba(255, 255, 255, 0.82);
   background: color-mix(in srgb, var(--surface) 82%, transparent);
+}
+
+body.dark .tile figcaption {
+  background: rgba(23, 31, 42, 0.82);
 }
 
 .contact-wrap {
