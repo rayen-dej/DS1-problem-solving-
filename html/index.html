@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Pulse Alpha</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/script.js" defer></script>
+  </head>
+  <body>
+    <header id="main-header" class="site-header">
+      <div class="container header-inner">
+        <div class="brand">Campus Pulse Alpha</div>
+        <nav class="desktop-nav" aria-label="Main Navigation">
+          <a href="#hero" class="nav-link active">Home</a>
+          <a href="#events" class="nav-link">Events</a>
+          <a href="#workflow" class="nav-link">Workflow</a>
+          <a href="#gallery" class="nav-link">Gallery</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+            <span class="theme-text">Dark</span>
+          </button>
+          <button id="mobile-menu-btn" class="menu-btn" aria-label="Open Menu">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="#hero" class="mobile-nav-link">Home</a>
+        <a href="#events" class="mobile-nav-link">Events</a>
+        <a href="#workflow" class="mobile-nav-link">Workflow</a>
+        <a href="#gallery" class="mobile-nav-link">Gallery</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </nav>
+    </div>
+
+    <main>
+      <section id="hero" class="hero-section">
+        <div class="container hero-inner">
+          <div class="hero-content reveal">
+            <p class="eyebrow">DS1 Alpha Build</p>
+            <h1>Discover & Manage Campus Events</h1>
+            <div class="hero-ctas">
+              <a href="#events" class="btn btn-primary">Explore Events</a>
+              <a href="#workflow" class="btn btn-secondary">See Workflow</a>
+            </div>
+          </div>
+          <div class="hero-kpi reveal" aria-live="polite">
+            <div class="kpi-panel">
+              <h2>Team Pulse</h2>
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <span class="kpi-value" id="kpi-total">0</span>
+                  <span class="kpi-label">Upcoming Events</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-value" id="kpi-seats">0</span>
+                  <span class="kpi-label">Available Seats</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-value" id="kpi-full">0</span>
+                  <span class="kpi-label">Near Full (80%+)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="events" class="events-section container">
+        <div class="events-header reveal">
+          <h2>Events</h2>
+          <div class="controls-bar">
+            <div class="search-wrap">
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Search events..."
+                aria-label="Search events"
+              />
+            </div>
+            <div class="sort-wrap">
+              <label for="sort-select" class="sr-only">Sort by:</label>
+              <select id="sort-select">
+                <option value="date-asc">Date (ascending)</option>
+                <option value="cap-asc">Capacity (ascending)</option>
+                <option value="seats-asc">Seats left (ascending)</option>
+                <option value="type-asc">Type (A-Z)</option>
+              </select>
+            </div>
+          </div>
+          <div class="filters-wrap" role="group" aria-label="Event Filters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="favorites">Favorites</button>
+            <button class="chip" data-filter="workshop">Workshops</button>
+            <button class="chip" data-filter="talk">Talks</button>
+            <button class="chip" data-filter="network">Networking</button>
+          </div>
+        </div>
+
+        <div id="events-grid" class="events-grid reveal" aria-live="polite">
+          <!-- JS renders here -->
+        </div>
+
+        <div id="empty-state" class="empty-state display-none reveal">
+          <h3>No events found</h3>
+          <p>Try adjusting your search or filters.</p>
+        </div>
+      </section>
+
+      <section id="workflow" class="workflow-section container reveal">
+        <h2>Workflow</h2>
+        <div class="placeholder-box">
+          <p>Workflow visualization and details go here.</p>
+        </div>
+      </section>
+
+      <section id="gallery" class="gallery-section container reveal">
+        <h2>Gallery</h2>
+        <div class="placeholder-box">
+          <p>Event photo gallery integration ahead.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section container reveal">
+        <div class="contact-inner">
+          <h2>Contact Us</h2>
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required minlength="2" />
+              <span class="error-text" id="name-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
+              <span class="error-text" id="email-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="topic">Topic</label>
+              <select id="topic" name="topic" required>
+                <option value="">Select a topic</option>
+                <option value="general">General Inquiry</option>
+                <option value="support">Technical Support</option>
+                <option value="partnership">Partnership</option>
+              </select>
+              <span class="error-text" id="topic-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                maxlength="260"
+                required
+              ></textarea>
+              <div class="char-counter">
+                <span id="char-count">0</span> / 260
+              </div>
+              <span class="error-text" id="message-error"></span>
+            </div>
+            <button type="submit" class="btn btn-primary submit-btn">
+              Send Message
+            </button>
+            <div
+              id="form-success"
+              class="form-success display-none"
+              role="alert"
+            >
+              Message sent successfully in demo mode
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand">Campus Pulse Alpha</div>
+        <p>&copy; 2026 Campus Pulse. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Scroll to top">
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+  </body>
+</html>
