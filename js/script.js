@@ -102,12 +102,12 @@ navLinks.forEach((link) => {
   });
 });
 
-const safeNum = (value) => {
+function safeNum(value) {
   const parsed = Number(value);
   return Number.isNaN(parsed) || parsed < 0 ? 0 : parsed;
-};
+}
 
-const validateEventData = (events) => {
+function validateEventData(events) {
   return events.map((event) => {
     const capacity = safeNum(event.capacity);
     const reserved = safeNum(event.reserved);
@@ -123,7 +123,7 @@ const validateEventData = (events) => {
       reserved,
     };
   });
-};
+}
 
 // Derive normalized occupancy values used by badges, progress bar, and KPIs.
 const getEventMetrics = (event) => {
@@ -253,7 +253,7 @@ const createEventCard = (event) => {
 
   const seatFill = document.createElement("div");
   seatFill.className = `seat-fill ${metrics.remaining === 0 ? "full" : ""}`;
-  seatFill.style.width = `${metrics.percent}%;`;
+  seatFill.style.width = `${metrics.percent}%`;
   seatTrack.appendChild(seatFill);
 
   seatWrap.appendChild(seatTrack);
