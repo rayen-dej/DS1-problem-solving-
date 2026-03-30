@@ -138,6 +138,16 @@ The team uses a GitHub Project Board to track all tasks from creation through co
 | [#13](https://github.com/rayen-dej/DS1-problem-solving-/pull/13) | rayen-dej | Team review in PR thread | Merged | 2026-03-29 |
 | [#16](https://github.com/rayen-dej/DS1-problem-solving-/pull/16) | rayen-dej | Team review in PR thread | Merged | 2026-03-29 |
 
+### Per-Student PR Visibility (At Least 2 Shown)
+
+| Student | PR Evidence 1 | PR Evidence 2 |
+| --- | --- | --- |
+| Derbali Rayen | [#1](https://github.com/rayen-dej/DS1-problem-solving-/pull/1) | [#2](https://github.com/rayen-dej/DS1-problem-solving-/pull/2) |
+| Abidi Mouafek (MWF9) | [#3](https://github.com/rayen-dej/DS1-problem-solving-/pull/3) | [#12](https://github.com/rayen-dej/DS1-problem-solving-/pull/12) |
+| Hedhly Tasnime | [#7](https://github.com/rayen-dej/DS1-problem-solving-/pull/7) | [#8](https://github.com/rayen-dej/DS1-problem-solving-/pull/8) |
+| Harrath Khalil | [#6](https://github.com/rayen-dej/DS1-problem-solving-/pull/6) | [#16](https://github.com/rayen-dej/DS1-problem-solving-/pull/16) |
+| Mousa Tasnime | [#13](https://github.com/rayen-dej/DS1-problem-solving-/pull/13) | [#16](https://github.com/rayen-dej/DS1-problem-solving-/pull/16) |
+
 ### Issue Evidence Matrix
 
 | Issue | Label | Assignee | Linked PR/Commit | Status |
@@ -145,11 +155,11 @@ The team uses a GitHub Project Board to track all tasks from creation through co
 | [#10](https://github.com/rayen-dej/DS1-problem-solving-/issues/10) | enhancement | MWF9 | [6cdb547](https://github.com/rayen-dej/DS1-problem-solving-/commit/6cdb547) | Closed |
 | [#11](https://github.com/rayen-dej/DS1-problem-solving-/issues/11) | documentation | rayen-dej | [85d4b3b](https://github.com/rayen-dej/DS1-problem-solving-/commit/85d4b3b) | Closed |
 | [#12](https://github.com/rayen-dej/DS1-problem-solving-/issues/12) | enhancement | MWF9 | [#12](https://github.com/rayen-dej/DS1-problem-solving-/pull/12) | Closed |
-| [#13](https://github.com/rayen-dej/DS1-problem-solving-/issues/13) | enhancement | rayen-dej | [#13](https://github.com/rayen-dej/DS1-problem-solving-/pull/13) | Closed |
 | [#14](https://github.com/rayen-dej/DS1-problem-solving-/issues/14) | bug | MWF9 | [42af4af](https://github.com/rayen-dej/DS1-problem-solving-/commit/42af4af) | Closed |
 | [#15](https://github.com/rayen-dej/DS1-problem-solving-/issues/15) | bug | MWF9 | [be1f3fd](https://github.com/rayen-dej/DS1-problem-solving-/commit/be1f3fd) | Closed |
-| [#17](https://github.com/rayen-dej/DS1-problem-solving-/issues/17) | documentation | tasnim hedhli | [#7](https://github.com/rayen-dej/DS1-problem-solving-/pull/7) | Closed |
 | [#18](https://github.com/rayen-dej/DS1-problem-solving-/issues/18) | documentation | tasnimehedhhly-ui | [5417eba](https://github.com/rayen-dej/DS1-problem-solving-/commit/5417eba) | Closed |
+| [#19](https://github.com/rayen-dej/DS1-problem-solving-/issues/19) | bug | rayen-dej | [4350ab5](https://github.com/rayen-dej/DS1-problem-solving-/commit/4350ab5) | Closed |
+| [#20](https://github.com/rayen-dej/DS1-problem-solving-/issues/20) | bug | rayen-dej | [51807b0](https://github.com/rayen-dej/DS1-problem-solving-/commit/51807b0) | Closed |
 
 ### Screenshot References For Oral Defense
 - PR review discussion: https://github.com/rayen-dej/DS1-problem-solving-/pull/16
