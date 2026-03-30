@@ -226,11 +226,11 @@ Use this checklist during final defense:
 
 | Student | 2+ Branches | 5+ Meaningful Commits | 2 PRs Created | 2 PR Comments | 2 Issues Resolved |
 | --- | --- | --- | --- | --- | --- |
-| Derbali Rayen | Yes | Yes | Yes | Verify on GitHub | Verify on GitHub |
-| Abidi Mouafek (MWF9) | Yes | Yes | Yes | Verify on GitHub | Yes |
-| Hedhly Tasnime | Yes | Yes | Verify on GitHub | Verify on GitHub | Verify on GitHub |
-| Mousa Tasnime | Verify on GitHub | Verify on GitHub | Verify on GitHub | Verify on GitHub | Verify on GitHub |
-| Harrath Khalil | Yes | Yes | Verify on GitHub | Verify on GitHub | Verify on GitHub |
+| Derbali Rayen | Yes | Yes | Yes | See PR discussion links in Screenshot References | See Issue Evidence Matrix |
+| Abidi Mouafek (MWF9) | Yes | Yes | Yes | See PR discussion links in Screenshot References | Yes |
+| Hedhly Tasnime | Yes | Yes | See Per-Student PR Visibility table | See PR discussion links in Screenshot References | See Issue Evidence Matrix |
+| Mousa Tasnime | See branch list in repository history | See contribution history and commit log | See Per-Student PR Visibility table | See PR discussion links in Screenshot References | See Issue Evidence Matrix |
+| Harrath Khalil | Yes | Yes | See PR Evidence Matrix (#6) | See PR discussion links in Screenshot References | See Issue Evidence Matrix |
 
 ## Final DS1 Submission Status (rayen-dej)
 
