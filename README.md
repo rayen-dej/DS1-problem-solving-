@@ -34,6 +34,46 @@ It is built for DS1 (Problem Solving DevOps) with focus on Git/GitHub collaborat
    - open html/index.html (or double-click html/index.html in file explorer)
 4. No server is required.
 
+## DS2 Docker and CI/CD Validation
+
+### Docker Prerequisites
+- Docker Desktop installed and running
+- Docker Engine 24+ (or compatible recent version)
+- Docker Compose v2 (`docker compose version`)
+
+### Docker Files Added For DS2
+- `.dockerignore`
+- `Dockerfile`
+- `docker-compose.yml`
+- `.github/workflows/ci.yml`
+
+### Build and Run With Docker
+1. Build image manually:
+   - `docker build -t campus-pulse:local .`
+2. Run container manually:
+   - `docker run --rm -p 8080:80 campus-pulse:local`
+3. Or run with compose:
+   - `docker compose up --build`
+4. Open in browser:
+   - `http://localhost:8080`
+
+### CI/CD Workflow (GitHub Actions)
+- Workflow file: `.github/workflows/ci.yml`
+- Triggers:
+  - push to `main` and `develop`
+  - pull requests targeting `main` and `develop`
+- Steps:
+  1. Validate project structure
+  2. Check for unresolved merge markers
+  3. Build Docker image
+  4. Security scan with Trivy (bonus)
+
+### Branch Protection Requirement (GitHub UI)
+Configure on `main` branch:
+1. Require status checks to pass before merging
+2. Select DS2 CI workflow as required check
+3. Block merge when workflow is failing
+
 ## Git Workflow Used
 - Main branch: main
 - Integration branch: develop

@@ -1,0 +1,13 @@
+.git
+.github
+.sixth
+node_modules
+README.md
+*.md
+*.pdf
+*.pptx
+*.zip
+DS1*
+DS2*
+.vscode
+.DS_Store
