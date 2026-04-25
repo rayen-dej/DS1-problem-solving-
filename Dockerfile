@@ -1,7 +1,5 @@
 FROM nginx:alpine
 
-WORKDIR /usr/share/nginx/html
-
 COPY html/index.html ./index.html
 COPY css ./css
 COPY js ./js
