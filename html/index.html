@@ -1,5 +1,185 @@
-<<<<<<< HEAD
-intentional conflict marker for CI demo
-=======
-intentional conflict marker for CI demo
->>>>>>> demo-branch
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Pulse Alpha | DS1 Workflow and Event Experience</title>
+  <meta name="description" content="Campus Pulse Alpha is a DS1 student website with advanced event UX and a clear GitHub workflow showcase." />
+  <meta name="keywords" content="DS1, GitHub workflow, student club, events, pull requests, issues, project board" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">Campus Pulse Alpha</a>
+      <div class="nav-controls">
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">Dark</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">Menu</button>
+      </div>
+      <nav class="nav" id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-layout reveal">
+        <div>
+          <p class="eyebrow">DS1 Alpha Build</p>
+          <h1>Creative Event Platform With Real Team Workflow</h1>
+          <p>
+            This version upgrades the DS1 website with a sharper event experience, richer interactions, and a visible GitHub process from issues to review and merge.
+          </p>
+          <div class="hero-actions">
+            <a class="cta" href="#events">Explore Events</a>
+            <a class="ghost" href="#workflow">See Workflow</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <h2>Team Pulse</h2>
+          <ul>
+            <li><strong id="kpiEvents">0</strong> upcoming events</li>
+            <li><strong id="kpiSeats">0</strong> seats available</li>
+            <li><strong id="kpiCritical">0</strong> events nearly full</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="events">
+      <div class="container">
+        <div class="section-head">
+          <h2>Event Hub</h2>
+          <p>Filter, search, sort, and favorite events. Occupancy and countdown update dynamically.</p>
+        </div>
+
+        <div class="event-toolbar reveal">
+          <div class="control-block">
+            <label for="searchInput">Search</label>
+            <input id="searchInput" type="search" placeholder="Name, location, or topic" aria-label="Search events" />
+          </div>
+          <div class="control-block">
+            <label for="sortSelect">Sort</label>
+            <select id="sortSelect" aria-label="Sort events">
+              <option value="date">Date</option>
+              <option value="capacity">Capacity</option>
+              <option value="remaining">Seats left</option>
+              <option value="type">Type</option>
+            </select>
+          </div>
+          <div class="control-block chips" role="tablist" aria-label="Event filter">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="workshop">Workshops</button>
+            <button class="chip" data-filter="talk">Talks</button>
+            <button class="chip" data-filter="network">Networking</button>
+          </div>
+        </div>
+
+        <div class="cards" id="eventCards"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <h2>DS1 Workflow Improvements</h2>
+          <p>The team process is visible here so reviewers can verify PR discipline, issues flow, and project board tracking.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-card reveal">
+            <h3>Branch and Build</h3>
+            <p>Create feature branches from develop and commit with meaningful prefixes such as feat, fix, or docs.</p>
+          </article>
+          <article class="workflow-card reveal">
+            <h3>PR and Review</h3>
+            <p>Every feature goes through pull requests with at least one reviewer and discussion before merge.</p>
+          </article>
+          <article class="workflow-card reveal">
+            <h3>Issues and Board</h3>
+            <p>All tasks start as issues and move across the board columns: To Do, In Progress, Review, and Done.</p>
+          </article>
+        </div>
+
+        <div class="board-preview reveal" aria-label="Project board preview">
+          <div><h4>To Do</h4><p>Refine gallery assets</p></div>
+          <div><h4>In Progress</h4><p>Form feedback polish</p></div>
+          <div><h4>Review</h4><p>Event badge consistency</p></div>
+          <div><h4>Done</h4><p>Event search and sorting</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>Moments Gallery</h2>
+          <p>Visual highlights from workshops, talks, and networking sessions.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="tile reveal"><figcaption>Hack Night</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Live Coding Sprint</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Panel Talk</figcaption></figure>
+          <figure class="tile reveal"><figcaption>Mentor Meetup</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-wrap">
+        <div class="reveal">
+          <h2>Contact The Club</h2>
+          <p>Email: campuspulse@university.edu</p>
+          <p>Office: Building C, Room 14</p>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your full name" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic" required>
+            <option value="">Choose a topic</option>
+            <option value="event">Event registration</option>
+            <option value="workflow">Workflow contribution</option>
+            <option value="partner">Partnership</option>
+          </select>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" maxlength="260" placeholder="Tell us your idea or request" required></textarea>
+          <p class="counter" id="messageCounter">0 / 260</p>
+          <p class="form-helper">All fields are required. Team replies within 24 hours.</p>
+
+          <button type="submit">Send Message</button>
+          <p id="formMessage" class="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>Campus Pulse Club · <span id="currentYear">2026</span> · DS1 Alpha</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <button class="float-top" id="floatTop" aria-label="Back to top">Top</button>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
